@@ -1,0 +1,42 @@
+// Sinister Dungeons - general settings for server owners
+//
+// Mobs, bosses and loot tables are set per room in haunted_mansion.json, supply_yard.json and alcatraz.json.
+// After editing, run  /sinisterdungeons reload  in game.
+{
+  // Where dungeons appear in NEW chunks. Distances are in chunks (16 blocks).
+  //   spacing     average distance between two of the same kind (lower = more common)
+  //   separation  smallest distance between two of the same kind (must be lower than spacing)
+  "generation": {
+    "haunted_mansion": {"enabled": true, "spacing": 36, "separation": 14},
+    "supply_yard":     {"enabled": true, "spacing": 34, "separation": 14},
+    // prison island, only in the ocean
+    "alcatraz":        {"enabled": true, "spacing": 40, "separation": 16},
+    // both together: shipping yard in front, haunted castle looming behind it
+    "sinister_port":   {"enabled": true, "spacing": 36, "separation": 15}
+  },
+
+  // true = survival players and explosions cannot break or build on the walls of boss rooms and their vaults,
+  // so the only way to the loot is the fight
+  "protect_boss_rooms": true,
+
+  // Operators can type  /sinisterdungeons find [site]  and  /sinisterdungeons tp [site] [new]
+  // false = the commands work but tab completion never mentions them. true = shown (restart or /reload to apply)
+  "tab_complete_find_commands": false,
+
+  // This mod NEVER fills chests. It places a container and names a loot table on it; the world, your datapacks
+  // or your loot mod decide what is inside. Loot mods that take over normal chests and barrels see ordinary ones.
+  //
+  //   chest_block     container used where the layouts have a chest
+  //   crate_block     container used where the shipping yard has a loot crate
+  //                   (this mod's own "sinister_dungeons:supply_crate" also works)
+  //   set_loot_table  true = write each room's loot_table on the container, false = leave it empty and untouched
+  //   nbt             extra data for a custom loot chest block, for example "{Tier:3}" or "{Pool:\"%room%\"}"
+  //                   %dungeon%, %room% and %table% are replaced with this dungeon, room and its loot_table
+  //   A room can have its own chest_block and chest_nbt in its dungeon file.
+  "loot": {
+    "chest_block": "minecraft:chest",
+    "crate_block": "minecraft:barrel",
+    "set_loot_table": true,
+    "nbt": ""
+  }
+}

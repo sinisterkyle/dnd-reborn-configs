@@ -1,0 +1,255 @@
+// Sinister Dungeons - Supply Yard
+//
+// DnD Reborn edition. Needs the mods DnD Reborn and GeckoLib.
+// An abandoned yard that something moved into: weavers between the containers, a rock hulk under the crane.
+// There are no demons up here. They are all under the yard, in the bunker.
+//
+// Edit this file, then run  /sinisterdungeons reload  in game. Rooms that already generated pick up the change.
+// Add your own mobs by id, for example  "entity": "mymod:my_mob"  (mobs from any installed mod work).
+// An id that does not exist is skipped with a warning in the log, so a typo never crashes a world.
+//
+// ROOM
+//   enabled                 false = nothing spawns in this room type
+//   mobs                    list to pick from, higher "weight" = more common. [] = no mobs
+//   total_mobs              how many spawn in total. Kill them all and the room is clear. 0 = endless
+//   max_alive               most mobs alive at once. Same as total_mobs = one group, lower = they come in waves
+//   spawn_interval_seconds  time between spawns. 0 = the whole group at once
+//   reset_minutes           a cleared room stays empty for this many minutes, then its mobs come back, even if somebody is
+//                           still in there. 0.5 = 30 seconds, 0 = they never come back
+//   refill_loot             true = chests fill up again when the room resets
+//   leave_reset_seconds     an unfinished room starts over after nobody was near for this long. 0 = never
+//   aggressive              true = neutral mobs such as wolves attack too
+//   burn_in_sun             true = undead burn in daylight
+//   loot_table              loot table named on this room's chests. Any table from the world, a datapack or a mod.
+//                           "" = no table. This mod never puts items in chests itself, see general.json
+//   chest_block, chest_nbt  only for this room: another container, for example a chest from a loot mod, and extra data
+//                           for it. Leave them out to use the ones from general.json
+//
+// MOB (only "entity" is required)
+//   entity, weight, min, max (group size), name, health, damage, speed, armor, knockback_resistance, follow_range
+//   scale                   1.0 = normal size, 3.0 = three times as big. Works on any mob
+//   equipment               { "mainhand": "minecraft:iron_sword", "head": "..." }  slots: mainhand offhand head chest legs feet
+//   effects                 [ { "effect": "minecraft:speed", "level": 1 } ]
+//   nbt                     extra entity data, same text as /summon, for example "{IsBaby:1b}"
+//
+// BOSS (inside a room; any room can have one)
+//   pool                    ONE entry is picked at random and only one boss is alive at a time
+//   respawn_minutes         timer that starts at the kill. When it runs out the vault seals, the door shuts and the next
+//                           boss is ready, even if somebody is still standing there. 0 = never
+//   show_timer              true = players in the arena and the vault see the time left
+//   When the time is up everybody still in the vault is moved to the exit, just outside the arena door
+//   Every kill pays out again: new chests (with refill_loot on), new treasure blocks, a new roll for cape and armor stands
+//   vault_blocks            what the heaps of treasure in the vault are made of: block id and weight, higher = more common.
+//                           Players may break these, the walls and floor stay protected. They are laid again with every
+//                           kill. Default: about 1 iron block per kill, an emerald block in every second and a diamond
+//                           block in every sixth kill on average. 0 = never.
+//                           Blocks from any mod work. {} = the heaps are only decoration and cannot be broken
+//   armor_stands            stand in the vault. Rolled once when the dungeon is new and again every time players beat the
+//                           boss. A stand that gets nothing stays empty. Players take the gear by using the stand
+//     count                 how many, 0 to 6. 0 = none
+//     head chest legs feet weapon offhand
+//       chance              percent, rolled for each slot of each stand on its own. 0 = never
+//       items               item id and weight, higher = more common. Items from any mod: "mymod:my_boots": 10
+//                           Extra data works too: "minecraft:bow{Enchantments:[{id:power,lvl:5}]}": 3
+//   cape_chance             percent chance per kill that a hooded cape hangs on the hook in the vault
+//   cape_chance_gain        added after every kill without one, in this arena only. Starts over once a cape shows up
+//   cape_colors             color and weight, higher = more common. 0 or left out = never
+//   spawn                   "on_enter" or "after_mobs"
+//   spawn_delay_seconds     time between first walking in and the boss appearing
+//   Leaving: the moment the last player crosses the edge of the room (or dies, or logs out) the boss is wiped and a
+//   new one from the pool spawns at full health. Opening the door alone does nothing. Hits from outside do not count
+//   next_phases             for a boss that turns into another entity: ["mymod:boss_phase_two"]. The vault only
+//                           opens when the last one is dead
+//   The vault door opens when the boss is really dead: health at 0 and the body gone.
+//   Each pool entry is a normal MOB. Leave health, damage, scale and the rest out to keep the boss exactly as its mod
+//   made it. This mod never changes how a boss fights. Extras:
+//     boss_bar              true = show a health bar, false = your boss mod already has one
+//     bar_color             pink blue red green yellow purple white
+//     experience            extra xp on top of what the boss drops
+//     loot_table            extra drops on top of what the boss drops
+//     target_players        true = point the boss at the nearest player when it has no target
+//     minions               reinforcements the ARENA sends in. Delete it for a clean one-on-one
+//       at_health           [0.66, 0.33] = a wave when the boss falls to 66% and 33%
+//       every_seconds       also a wave every so often. 0 = off
+//       count, per_extra_player, max_alive, mobs
+{
+  "rooms": {
+    // Stacked containers
+    "container_stacks": {
+      "mobs": [
+        {"entity": "dnd_reborn:bonehewer", "weight": 10, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:barrow_weaver", "weight": 8},
+        {"entity": "dnd_reborn:flittermort", "weight": 6, "min": 1, "max": 3}
+      ],
+      "total_mobs": 3,
+      "max_alive": 3,
+      "spawn_interval_seconds": 0,
+      "reset_minutes": 20,
+      "refill_loot": false,
+      "loot_table": "minecraft:chests/abandoned_mineshaft"
+    },
+
+    // Two of these in every yard
+    "warehouse": {
+      "mobs": [
+        {"entity": "dnd_reborn:shroudling", "weight": 10, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:pale_almsman", "weight": 6, "min": 2, "max": 3},
+        {"entity": "dnd_reborn:hollow_vestment", "weight": 4}
+      ],
+      "total_mobs": 3,
+      "max_alive": 3,
+      "spawn_interval_seconds": 0,
+      "reset_minutes": 20,
+      "refill_loot": false,
+      "loot_table": "minecraft:chests/pillager_outpost"
+    },
+
+    // The GAS truck
+    "fuel_depot": {
+      "mobs": [
+        {"entity": "dnd_reborn:blue_wisp", "weight": 10, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:shroudling", "weight": 6},
+        {"entity": "dnd_reborn:bonehewer", "weight": 4}
+      ],
+      "total_mobs": 3,
+      "max_alive": 3,
+      "spawn_interval_seconds": 0,
+      "reset_minutes": 20,
+      "refill_loot": false,
+      "loot_table": "minecraft:chests/abandoned_mineshaft"
+    },
+
+    // The guard dogs are long gone. Look what nests here now
+    "kennels": {
+      "mobs": [
+        {"entity": "dnd_reborn:barrow_weaver", "weight": 8},
+        {"entity": "dnd_reborn:flittermort", "weight": 8, "min": 2, "max": 3},
+        {"entity": "dnd_reborn:pale_almsman", "weight": 3, "min": 1, "max": 2}
+      ],
+      "total_mobs": 3,
+      "max_alive": 3,
+      "spawn_interval_seconds": 0,
+      "reset_minutes": 20,
+      "refill_loot": false,
+      "loot_table": "minecraft:chests/simple_dungeon"
+    },
+
+    "factory_floor": {
+      "mobs": [
+        {"entity": "dnd_reborn:bonehewer", "weight": 10, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:tomb_warden", "weight": 5},
+        {"entity": "dnd_reborn:pale_almsman", "weight": 5, "min": 1, "max": 2}
+      ],
+      "total_mobs": 3,
+      "max_alive": 3,
+      "spawn_interval_seconds": 0,
+      "reset_minutes": 20,
+      "refill_loot": false,
+      "loot_table": "minecraft:chests/village/village_toolsmith"
+    },
+
+    "factory_office": {
+      "mobs": [
+        {"entity": "dnd_reborn:hollow_vestment", "weight": 10},
+        {"entity": "dnd_reborn:ossuary_cantor", "weight": 6}
+      ],
+      "total_mobs": 2,
+      "max_alive": 2,
+      "spawn_interval_seconds": 0,
+      "reset_minutes": 20,
+      "refill_loot": false,
+      "loot_table": "minecraft:chests/pillager_outpost"
+    },
+
+    "crane_yard": {
+      "mobs": [
+        {"entity": "dnd_reborn:bonehewer", "weight": 10, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:moor_harpy", "weight": 5, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:cairnhulk", "weight": 3}
+      ],
+      "total_mobs": 3,
+      "max_alive": 3,
+      "spawn_interval_seconds": 0,
+      "reset_minutes": 20,
+      "refill_loot": false,
+      "loot_table": "minecraft:chests/shipwreck_supply"
+    },
+
+    "crate_yard": {
+      "mobs": [
+        {"entity": "dnd_reborn:pale_almsman", "weight": 10, "min": 2, "max": 3},
+        {"entity": "dnd_reborn:barrow_weaver", "weight": 5},
+        {"entity": "dnd_reborn:flittermort", "weight": 5, "min": 1, "max": 2}
+      ],
+      "total_mobs": 3,
+      "max_alive": 3,
+      "spawn_interval_seconds": 0,
+      "reset_minutes": 20,
+      "refill_loot": false,
+      "loot_table": "minecraft:chests/shipwreck_supply"
+    },
+
+    // Under the yard, down the freight lift. Put your custom bosses in "pool"
+    "bunker": {
+      "mobs": [],
+      "total_mobs": 0,
+      "max_alive": 8,
+      "spawn_interval_seconds": 3,
+      "reset_minutes": 0,
+      "refill_loot": true,
+      "boss": {
+        "enabled": true,
+        "spawn": "on_enter",
+        "respawn_minutes": 3,
+        "show_timer": true,
+        "spawn_delay_seconds": 3,
+        "vault_blocks": {
+          "minecraft:raw_gold_block": 460,
+          "minecraft:gold_block": 260,
+          "minecraft:gilded_blackstone": 200,
+          "minecraft:iron_block": 40,
+          "minecraft:emerald_block": 20,
+          "minecraft:diamond_block": 6
+        },
+        "armor_stands": {
+          "count": 2,
+          "head": {"chance": 5, "items": {"minecraft:diamond_helmet": 10, "minecraft:netherite_helmet": 2}},
+          "chest": {"chance": 5, "items": {"minecraft:diamond_chestplate": 10, "minecraft:netherite_chestplate": 2}},
+          "legs": {"chance": 5, "items": {"minecraft:diamond_leggings": 10, "minecraft:netherite_leggings": 2}},
+          "feet": {"chance": 5, "items": {"minecraft:diamond_boots": 10, "minecraft:netherite_boots": 2}},
+          "weapon": {"chance": 5, "items": {"minecraft:diamond_sword": 10, "minecraft:netherite_sword": 2}},
+          "offhand": {"chance": 0, "items": {"minecraft:shield": 10, "minecraft:totem_of_undying": 2}}
+        },
+        "cape_chance": 20,
+        "cape_chance_gain": 1,
+        "cape_colors": {"crimson": 10, "ember": 10, "emerald": 10, "midnight": 10, "violet": 10, "ivory": 7, "frost": 7, "shadow": 4, "gold": 3},
+        "pool": [
+          {
+            "entity": "dnd_reborn:pit_churl",
+            "name": "The Foreman",
+            "weight": 10,
+            "health": 300,
+            "damage": 10,
+            "armor": 8,
+            "boss_bar": true,
+            "bar_color": "yellow",
+            "target_players": true,
+            "minions": {
+              "at_health": [0.66, 0.33],
+              "every_seconds": 0,
+              "count": 3,
+              "per_extra_player": 1,
+              "max_alive": 10,
+              "mobs": [
+                {"entity": "dnd_reborn:pit_churl", "weight": 8},
+                {"entity": "dnd_reborn:censer_hound", "weight": 5, "nbt": "{Dormant:0b}"},
+                {"entity": "dnd_reborn:pyrewing", "weight": 3}
+              ]
+            }
+          }
+        ]
+      },
+      "loot_table": "minecraft:chests/end_city_treasure"
+    }
+  }
+}
