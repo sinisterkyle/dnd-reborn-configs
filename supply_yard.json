@@ -1,8 +1,8 @@
 // Sinister Dungeons - Supply Yard
 //
 // DnD Reborn edition. Needs the mods DnD Reborn and GeckoLib.
-// An abandoned yard that something moved into: weavers between the containers, a rock hulk under the crane.
-// There are no demons up here. They are all under the yard, in the bunker.
+// An abandoned yard that something moved into: spiders between the containers, a rock golem under the crane.
+// No demons up here. They are all under the yard, in the bunker.
 //
 // Edit this file, then run  /sinisterdungeons reload  in game. Rooms that already generated pick up the change.
 // Add your own mobs by id, for example  "entity": "mymod:my_mob"  (mobs from any installed mod work).
@@ -27,7 +27,7 @@
 //
 // MOB (only "entity" is required)
 //   entity, weight, min, max (group size), name, health, damage, speed, armor, knockback_resistance, follow_range
-//   scale                   1.0 = normal size, 3.0 = three times as big. Works on any mob
+//   scale                   1.0 = normal size, 3.0 = three times as big. Leave it out for DnD Reborn monsters
 //   equipment               { "mainhand": "minecraft:iron_sword", "head": "..." }  slots: mainhand offhand head chest legs feet
 //   effects                 [ { "effect": "minecraft:speed", "level": 1 } ]
 //   nbt                     extra entity data, same text as /summon, for example "{IsBaby:1b}"
@@ -77,9 +77,9 @@
     // Stacked containers
     "container_stacks": {
       "mobs": [
-        {"entity": "dnd_reborn:bonehewer", "weight": 10, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:barrow_weaver", "weight": 8},
-        {"entity": "dnd_reborn:flittermort", "weight": 6, "min": 1, "max": 3}
+        {"entity": "dnd_reborn:giant_spider", "weight": 9},
+        {"entity": "dnd_reborn:skeleton_longsword", "weight": 7},
+        {"entity": "dnd_reborn:death_skull", "weight": 6, "min": 1, "max": 3}
       ],
       "total_mobs": 3,
       "max_alive": 3,
@@ -92,9 +92,9 @@
     // Two of these in every yard
     "warehouse": {
       "mobs": [
-        {"entity": "dnd_reborn:shroudling", "weight": 10, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:pale_almsman", "weight": 6, "min": 2, "max": 3},
-        {"entity": "dnd_reborn:hollow_vestment", "weight": 4}
+        {"entity": "dnd_reborn:zombie", "weight": 9, "min": 2, "max": 3},
+        {"entity": "dnd_reborn:mummy", "weight": 7, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:wraith", "weight": 4}
       ],
       "total_mobs": 3,
       "max_alive": 3,
@@ -108,8 +108,8 @@
     "fuel_depot": {
       "mobs": [
         {"entity": "dnd_reborn:blue_wisp", "weight": 10, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:shroudling", "weight": 6},
-        {"entity": "dnd_reborn:bonehewer", "weight": 4}
+        {"entity": "dnd_reborn:zombie", "weight": 5, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:mummy", "weight": 4}
       ],
       "total_mobs": 3,
       "max_alive": 3,
@@ -122,9 +122,9 @@
     // The guard dogs are long gone. Look what nests here now
     "kennels": {
       "mobs": [
-        {"entity": "dnd_reborn:barrow_weaver", "weight": 8},
-        {"entity": "dnd_reborn:flittermort", "weight": 8, "min": 2, "max": 3},
-        {"entity": "dnd_reborn:pale_almsman", "weight": 3, "min": 1, "max": 2}
+        {"entity": "dnd_reborn:giant_spider", "weight": 8},
+        {"entity": "dnd_reborn:death_skull", "weight": 8, "min": 2, "max": 3},
+        {"entity": "dnd_reborn:wraith", "weight": 3}
       ],
       "total_mobs": 3,
       "max_alive": 3,
@@ -136,9 +136,9 @@
 
     "factory_floor": {
       "mobs": [
-        {"entity": "dnd_reborn:bonehewer", "weight": 10, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:tomb_warden", "weight": 5},
-        {"entity": "dnd_reborn:pale_almsman", "weight": 5, "min": 1, "max": 2}
+        {"entity": "dnd_reborn:skeleton_longsword", "weight": 8, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:living_armor", "weight": 5},
+        {"entity": "dnd_reborn:tomb_warden", "weight": 5}
       ],
       "total_mobs": 3,
       "max_alive": 3,
@@ -150,8 +150,8 @@
 
     "factory_office": {
       "mobs": [
-        {"entity": "dnd_reborn:hollow_vestment", "weight": 10},
-        {"entity": "dnd_reborn:ossuary_cantor", "weight": 6}
+        {"entity": "dnd_reborn:skeleton_mage", "weight": 8},
+        {"entity": "dnd_reborn:wraith", "weight": 8}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -163,9 +163,9 @@
 
     "crane_yard": {
       "mobs": [
-        {"entity": "dnd_reborn:bonehewer", "weight": 10, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:moor_harpy", "weight": 5, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:cairnhulk", "weight": 3}
+        {"entity": "dnd_reborn:harpy", "weight": 8, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:skeleton_longsword", "weight": 7, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:rock_golem", "weight": 3}
       ],
       "total_mobs": 3,
       "max_alive": 3,
@@ -177,9 +177,9 @@
 
     "crate_yard": {
       "mobs": [
-        {"entity": "dnd_reborn:pale_almsman", "weight": 10, "min": 2, "max": 3},
-        {"entity": "dnd_reborn:barrow_weaver", "weight": 5},
-        {"entity": "dnd_reborn:flittermort", "weight": 5, "min": 1, "max": 2}
+        {"entity": "dnd_reborn:zombie", "weight": 9, "min": 2, "max": 3},
+        {"entity": "dnd_reborn:giant_spider", "weight": 5},
+        {"entity": "dnd_reborn:mummy", "weight": 5}
       ],
       "total_mobs": 3,
       "max_alive": 3,
@@ -225,7 +225,7 @@
         "cape_colors": {"crimson": 10, "ember": 10, "emerald": 10, "midnight": 10, "violet": 10, "ivory": 7, "frost": 7, "shadow": 4, "gold": 3},
         "pool": [
           {
-            "entity": "dnd_reborn:pit_churl",
+            "entity": "dnd_reborn:demon_berserker",
             "name": "The Foreman",
             "weight": 10,
             "health": 300,
@@ -241,9 +241,56 @@
               "per_extra_player": 1,
               "max_alive": 10,
               "mobs": [
-                {"entity": "dnd_reborn:pit_churl", "weight": 8},
-                {"entity": "dnd_reborn:censer_hound", "weight": 5, "nbt": "{Dormant:0b}"},
-                {"entity": "dnd_reborn:pyrewing", "weight": 3}
+                {"entity": "dnd_reborn:demon_berserker", "weight": 8},
+                {"entity": "dnd_reborn:demon_bat", "weight": 5},
+                {"entity": "dnd_reborn:demon_dog", "weight": 4, "nbt": "{Dormant:0b}"}
+              ]
+            }
+          },
+          {
+            "entity": "dnd_reborn:cerberus",
+            "name": "The Yard Dog",
+            "weight": 7,
+            "health": 320,
+            "damage": 10,
+            "armor": 6,
+            "nbt": "{Dormant:0b}",
+            "boss_bar": true,
+            "bar_color": "red",
+            "target_players": true,
+            "minions": {
+              "at_health": [0.66, 0.33],
+              "every_seconds": 0,
+              "count": 3,
+              "per_extra_player": 1,
+              "max_alive": 10,
+              "mobs": [
+                {"entity": "dnd_reborn:demon_dog", "weight": 10, "nbt": "{Dormant:0b}"},
+                {"entity": "dnd_reborn:demon_bat", "weight": 4}
+              ]
+            }
+          },
+          {
+            "entity": "dnd_reborn:rock_golem",
+            "name": "The Crusher",
+            "weight": 5,
+            "health": 380,
+            "damage": 13,
+            "armor": 8,
+            "nbt": "{Dormant:0b}",
+            "boss_bar": true,
+            "bar_color": "white",
+            "target_players": true,
+            "minions": {
+              "at_health": [0.66, 0.33],
+              "every_seconds": 0,
+              "count": 4,
+              "per_extra_player": 1,
+              "max_alive": 10,
+              "mobs": [
+                {"entity": "dnd_reborn:skeleton_longsword", "weight": 7},
+                {"entity": "dnd_reborn:death_skull", "weight": 6},
+                {"entity": "dnd_reborn:giant_spider", "weight": 3, "nbt": "{Dormant:0b}"}
               ]
             }
           }

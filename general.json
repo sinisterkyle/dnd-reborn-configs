@@ -1,6 +1,6 @@
 // Sinister Dungeons - general settings for server owners
 //
-// Mobs, bosses and loot tables are set per room in haunted_mansion.json, supply_yard.json and alcatraz.json.
+// Mobs, bosses and loot tables are set per room in haunted_mansion.json, supply_yard.json, alcatraz.json and cosmodrome.json.
 // After editing, run  /sinisterdungeons reload  in game.
 {
   // Where dungeons appear in NEW chunks. Distances are in chunks (16 blocks).
@@ -11,6 +11,8 @@
     "supply_yard":     {"enabled": true, "spacing": 34, "separation": 14},
     // prison island, only in the ocean
     "alcatraz":        {"enabled": true, "spacing": 40, "separation": 16},
+    // abandoned launch site, on land
+    "cosmodrome":      {"enabled": true, "spacing": 38, "separation": 15},
     // both together: shipping yard in front, haunted castle looming behind it
     "sinister_port":   {"enabled": true, "spacing": 36, "separation": 15}
   },

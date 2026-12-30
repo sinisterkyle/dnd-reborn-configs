@@ -27,7 +27,7 @@
 //
 // MOB (only "entity" is required)
 //   entity, weight, min, max (group size), name, health, damage, speed, armor, knockback_resistance, follow_range
-//   scale                   1.0 = normal size, 3.0 = three times as big. Works on any mob
+//   scale                   1.0 = normal size, 3.0 = three times as big. Leave it out for DnD Reborn monsters
 //   equipment               { "mainhand": "minecraft:iron_sword", "head": "..." }  slots: mainhand offhand head chest legs feet
 //   effects                 [ { "effect": "minecraft:speed", "level": 1 } ]
 //   nbt                     extra entity data, same text as /summon, for example "{IsBaby:1b}"
@@ -77,9 +77,9 @@
     // The landing at the bottom of the cliff
     "dock": {
       "mobs": [
-        {"entity": "dnd_reborn:brinewretch", "weight": 10, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:moor_harpy", "weight": 5},
-        {"entity": "dnd_reborn:shroudling", "weight": 3}
+        {"entity": "dnd_reborn:sea_walker", "weight": 10, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:harpy", "weight": 5},
+        {"entity": "dnd_reborn:mummy", "weight": 3}
       ],
       "total_mobs": 3,
       "max_alive": 3,
@@ -93,7 +93,7 @@
     "sally_port": {
       "mobs": [
         {"entity": "dnd_reborn:tomb_warden", "weight": 10},
-        {"entity": "dnd_reborn:bonehewer", "weight": 6}
+        {"entity": "dnd_reborn:skeleton_longsword", "weight": 6}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -106,8 +106,9 @@
     // Offices in front of the cell house
     "reception": {
       "mobs": [
-        {"entity": "dnd_reborn:shroudling", "weight": 8, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:hollow_vestment", "weight": 5}
+        {"entity": "dnd_reborn:zombie", "weight": 7, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:wraith", "weight": 6},
+        {"entity": "dnd_reborn:mummy", "weight": 4}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -120,8 +121,9 @@
     // Above the reception. Two chests
     "wardens_office": {
       "mobs": [
-        {"entity": "dnd_reborn:ossuary_cantor", "weight": 8},
-        {"entity": "dnd_reborn:tomb_warden", "weight": 6}
+        {"entity": "dnd_reborn:skeleton_mage", "weight": 8},
+        {"entity": "dnd_reborn:tomb_warden", "weight": 5},
+        {"entity": "dnd_reborn:living_armor", "weight": 4}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -134,13 +136,13 @@
     // Between the two cell blocks
     "main_row": {
       "mobs": [
-        {"entity": "dnd_reborn:pale_almsman", "weight": 10, "min": 2, "max": 3},
-        {"entity": "dnd_reborn:shroudling", "weight": 8, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:tomb_warden", "weight": 4}
+        {"entity": "dnd_reborn:zombie", "weight": 10, "min": 2, "max": 3},
+        {"entity": "dnd_reborn:mummy", "weight": 7, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:skeleton_longsword", "weight": 5}
       ],
-      "total_mobs": 4,
+      "total_mobs": 5,
       "max_alive": 4,
-      "spawn_interval_seconds": 0,
+      "spawn_interval_seconds": 2,
       "reset_minutes": 20,
       "refill_loot": false,
       "loot_table": "minecraft:chests/simple_dungeon"
@@ -149,9 +151,10 @@
     // Two of these, three tiers high. Four chests in each
     "cell_block": {
       "mobs": [
-        {"entity": "dnd_reborn:pale_almsman", "weight": 10, "min": 2, "max": 3},
-        {"entity": "dnd_reborn:shroudling", "weight": 8, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:hollow_vestment", "weight": 4}
+        {"entity": "dnd_reborn:zombie", "weight": 10, "min": 2, "max": 3},
+        {"entity": "dnd_reborn:mummy", "weight": 6, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:wraith", "weight": 6},
+        {"entity": "dnd_reborn:death_skull", "weight": 4, "min": 1, "max": 2}
       ],
       "total_mobs": 4,
       "max_alive": 4,
@@ -163,8 +166,9 @@
 
     "mess_hall": {
       "mobs": [
-        {"entity": "dnd_reborn:pale_almsman", "weight": 10, "min": 2, "max": 3},
-        {"entity": "dnd_reborn:bonehewer", "weight": 5}
+        {"entity": "dnd_reborn:zombie", "weight": 10, "min": 2, "max": 3},
+        {"entity": "dnd_reborn:skeleton_longsword", "weight": 5},
+        {"entity": "dnd_reborn:giant_spider", "weight": 3}
       ],
       "total_mobs": 3,
       "max_alive": 3,
@@ -177,8 +181,9 @@
     // Above the mess hall
     "infirmary": {
       "mobs": [
-        {"entity": "dnd_reborn:hollow_vestment", "weight": 8},
-        {"entity": "dnd_reborn:pale_almsman", "weight": 6, "min": 1, "max": 2}
+        {"entity": "dnd_reborn:wraith", "weight": 8},
+        {"entity": "dnd_reborn:zombie", "weight": 6, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:skeleton_mage", "weight": 3}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -191,13 +196,14 @@
     // Behind the cell house
     "exercise_yard": {
       "mobs": [
-        {"entity": "dnd_reborn:shroudling", "weight": 8, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:moor_harpy", "weight": 6, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:cairnhulk", "weight": 2}
+        {"entity": "dnd_reborn:skeleton_longsword", "weight": 7, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:harpy", "weight": 6, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:mummy", "weight": 6, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:rock_golem", "weight": 2}
       ],
-      "total_mobs": 4,
+      "total_mobs": 5,
       "max_alive": 4,
-      "spawn_interval_seconds": 0,
+      "spawn_interval_seconds": 2,
       "reset_minutes": 20,
       "refill_loot": false,
       "loot_table": "minecraft:chests/simple_dungeon"
@@ -206,8 +212,9 @@
     // Four around the rock. The chest is in the hut on top
     "watchtower": {
       "mobs": [
-        {"entity": "dnd_reborn:moor_harpy", "weight": 10},
-        {"entity": "dnd_reborn:flittermort", "weight": 6, "min": 1, "max": 2}
+        {"entity": "dnd_reborn:harpy", "weight": 9},
+        {"entity": "dnd_reborn:frost_archer", "weight": 5},
+        {"entity": "dnd_reborn:death_skull", "weight": 5, "min": 1, "max": 2}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -221,7 +228,7 @@
     "lighthouse": {
       "mobs": [
         {"entity": "dnd_reborn:blue_wisp", "weight": 10, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:moor_harpy", "weight": 5}
+        {"entity": "dnd_reborn:harpy", "weight": 5}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -234,9 +241,9 @@
     // Burnt ruin
     "wardens_house": {
       "mobs": [
-        {"entity": "dnd_reborn:hollow_vestment", "weight": 10},
-        {"entity": "dnd_reborn:cloister_gargoyle", "weight": 4},
-        {"entity": "dnd_reborn:bonehewer", "weight": 4}
+        {"entity": "dnd_reborn:wraith", "weight": 10},
+        {"entity": "dnd_reborn:living_statue", "weight": 5},
+        {"entity": "dnd_reborn:living_armor", "weight": 3}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -249,7 +256,8 @@
     "power_house": {
       "mobs": [
         {"entity": "dnd_reborn:blue_wisp", "weight": 10, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:tomb_warden", "weight": 4}
+        {"entity": "dnd_reborn:giant_spider", "weight": 5},
+        {"entity": "dnd_reborn:tomb_warden", "weight": 3}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -261,8 +269,9 @@
 
     "workshop": {
       "mobs": [
-        {"entity": "dnd_reborn:bonehewer", "weight": 10, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:barrow_weaver", "weight": 5}
+        {"entity": "dnd_reborn:skeleton_longsword", "weight": 8, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:giant_spider", "weight": 6},
+        {"entity": "dnd_reborn:living_armor", "weight": 3}
       ],
       "total_mobs": 3,
       "max_alive": 3,
@@ -275,9 +284,9 @@
     // Tunnels under the cell house
     "showers": {
       "mobs": [
-        {"entity": "dnd_reborn:pit_churl", "weight": 8, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:pyrewing", "weight": 4, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:brinewretch", "weight": 5}
+        {"entity": "dnd_reborn:sea_walker", "weight": 8},
+        {"entity": "dnd_reborn:demon_berserker", "weight": 6},
+        {"entity": "dnd_reborn:demon_bat", "weight": 4, "min": 1, "max": 2}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -290,8 +299,9 @@
     // Tunnels. Two chests
     "solitary": {
       "mobs": [
-        {"entity": "dnd_reborn:pit_churl", "name": "The Condemned", "weight": 8, "health": 52, "damage": 8},
-        {"entity": "dnd_reborn:red_wisp", "weight": 5}
+        {"entity": "dnd_reborn:demon_berserker", "name": "The Condemned", "weight": 8, "health": 52, "damage": 8},
+        {"entity": "dnd_reborn:wraith", "weight": 5},
+        {"entity": "dnd_reborn:red_wisp", "weight": 4}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -305,8 +315,9 @@
     "boiler_room": {
       "mobs": [
         {"entity": "dnd_reborn:red_wisp", "weight": 8, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:censer_hound", "weight": 8, "min": 2, "max": 2},
-        {"entity": "dnd_reborn:pyrewing", "weight": 4, "min": 1, "max": 2}
+        {"entity": "dnd_reborn:demon_dog", "weight": 8, "min": 2, "max": 2},
+        {"entity": "dnd_reborn:demon_bat", "weight": 4, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:cerberus", "weight": 2}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -319,9 +330,9 @@
     // Tunnels. The hidden ladder comes down here or into solitary
     "morgue": {
       "mobs": [
-        {"entity": "dnd_reborn:pit_churl", "weight": 8, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:censer_hound", "weight": 5, "min": 2, "max": 3},
-        {"entity": "dnd_reborn:shroudling", "weight": 4}
+        {"entity": "dnd_reborn:mummy", "weight": 8, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:demon_berserker", "weight": 6},
+        {"entity": "dnd_reborn:demon_dog", "weight": 5, "min": 2, "max": 3}
       ],
       "total_mobs": 3,
       "max_alive": 3,
@@ -334,9 +345,9 @@
     // Tunnels, flooded
     "pump_room": {
       "mobs": [
-        {"entity": "dnd_reborn:pit_churl", "weight": 8, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:pyrewing", "weight": 5, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:brinewretch", "weight": 5}
+        {"entity": "dnd_reborn:sea_walker", "weight": 8, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:demon_berserker", "weight": 5},
+        {"entity": "dnd_reborn:demon_bat", "weight": 5, "min": 1, "max": 2}
       ],
       "total_mobs": 3,
       "max_alive": 3,
@@ -349,9 +360,9 @@
     // Tunnels. Two chests
     "armory": {
       "mobs": [
-        {"entity": "dnd_reborn:pit_churl", "weight": 8, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:harrower", "weight": 3},
-        {"entity": "dnd_reborn:tomb_warden", "weight": 3}
+        {"entity": "dnd_reborn:demon_berserker", "name": "Berserker-at-Arms", "weight": 7, "health": 48, "armor": 10},
+        {"entity": "dnd_reborn:living_armor", "weight": 5},
+        {"entity": "dnd_reborn:demon_centaur", "weight": 2}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -397,7 +408,7 @@
         "cape_colors": {"crimson": 10, "ember": 10, "emerald": 10, "midnight": 10, "violet": 10, "ivory": 7, "frost": 7, "shadow": 4, "gold": 3},
         "pool": [
           {
-            "entity": "dnd_reborn:harrower",
+            "entity": "dnd_reborn:demon_centaur",
             "name": "The Warden",
             "weight": 10,
             "health": 420,
@@ -413,8 +424,56 @@
               "per_extra_player": 1,
               "max_alive": 10,
               "mobs": [
-                {"entity": "dnd_reborn:censer_hound", "weight": 8, "nbt": "{Dormant:0b}"},
-                {"entity": "dnd_reborn:pit_churl", "weight": 6}
+                {"entity": "dnd_reborn:demon_dog", "weight": 8, "nbt": "{Dormant:0b}"},
+                {"entity": "dnd_reborn:demon_berserker", "weight": 6}
+              ]
+            }
+          },
+          {
+            "entity": "dnd_reborn:living_armor",
+            "name": "The Executioner",
+            "weight": 7,
+            "health": 340,
+            "damage": 13,
+            "armor": 14,
+            "speed": 0.17,
+            "nbt": "{Dormant:0b}",
+            "boss_bar": true,
+            "bar_color": "white",
+            "target_players": true,
+            "minions": {
+              "at_health": [0.66, 0.33],
+              "every_seconds": 0,
+              "count": 4,
+              "per_extra_player": 1,
+              "max_alive": 10,
+              "mobs": [
+                {"entity": "dnd_reborn:zombie", "weight": 9, "nbt": "{Dormant:0b}"},
+                {"entity": "dnd_reborn:wraith", "weight": 5},
+                {"entity": "dnd_reborn:mummy", "weight": 4, "nbt": "{Dormant:0b}"}
+              ]
+            }
+          },
+          {
+            "entity": "dnd_reborn:cerberus",
+            "name": "Old Three-Heads",
+            "weight": 7,
+            "health": 360,
+            "damage": 11,
+            "armor": 8,
+            "nbt": "{Dormant:0b}",
+            "boss_bar": true,
+            "bar_color": "purple",
+            "target_players": true,
+            "minions": {
+              "at_health": [0.66, 0.33],
+              "every_seconds": 0,
+              "count": 3,
+              "per_extra_player": 1,
+              "max_alive": 10,
+              "mobs": [
+                {"entity": "dnd_reborn:demon_dog", "weight": 10, "nbt": "{Dormant:0b}"},
+                {"entity": "dnd_reborn:red_wisp", "weight": 4}
               ]
             }
           }

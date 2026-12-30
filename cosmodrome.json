@@ -1,7 +1,7 @@
 // Sinister Dungeons - Cosmodrome
 //
 // DnD Reborn edition. Needs the mods DnD Reborn and GeckoLib.
-// A frozen launch site: rime harpies on the gantry, wisps in the server racks, empty suits that walk.
+// A frozen launch site: ice harpies on the gantry, frost archers on the pad, wisps in the server racks, empty suits that walk.
 // Under the rocket the fire demons begin, and the underground labs are where the experiment got out.
 //
 // Edit this file, then run  /sinisterdungeons reload  in game. Rooms that already generated pick up the change.
@@ -27,7 +27,7 @@
 //
 // MOB (only "entity" is required)
 //   entity, weight, min, max (group size), name, health, damage, speed, armor, knockback_resistance, follow_range
-//   scale                   1.0 = normal size, 3.0 = three times as big. Works on any mob
+//   scale                   1.0 = normal size, 3.0 = three times as big. Leave it out for DnD Reborn monsters
 //   equipment               { "mainhand": "minecraft:iron_sword", "head": "..." }  slots: mainhand offhand head chest legs feet
 //   effects                 [ { "effect": "minecraft:speed", "level": 1 } ]
 //   nbt                     extra entity data, same text as /summon, for example "{IsBaby:1b}"
@@ -77,8 +77,9 @@
     // The front gate
     "checkpoint": {
       "mobs": [
-        {"entity": "dnd_reborn:bonehewer", "weight": 8, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:tomb_warden", "weight": 8}
+        {"entity": "dnd_reborn:tomb_warden", "weight": 8},
+        {"entity": "dnd_reborn:frost_archer", "weight": 6},
+        {"entity": "dnd_reborn:skeleton_longsword", "weight": 6}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -91,13 +92,14 @@
     // The ring deck around the rocket and the launch table
     "launch_pad": {
       "mobs": [
-        {"entity": "dnd_reborn:rimebound_gravedigger", "weight": 10},
-        {"entity": "dnd_reborn:rime_harpy", "weight": 6, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:cairnhulk", "weight": 3}
+        {"entity": "dnd_reborn:frost_skeleton", "weight": 8},
+        {"entity": "dnd_reborn:frost_archer", "weight": 8, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:ice_harpy", "weight": 5, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:rock_golem", "weight": 3}
       ],
-      "total_mobs": 4,
+      "total_mobs": 6,
       "max_alive": 4,
-      "spawn_interval_seconds": 0,
+      "spawn_interval_seconds": 2,
       "reset_minutes": 20,
       "refill_loot": false,
       "loot_table": "minecraft:chests/abandoned_mineshaft"
@@ -106,9 +108,10 @@
     // Under the rocket. The stairs to the underground start here
     "flame_pit": {
       "mobs": [
-        {"entity": "dnd_reborn:pyrewing", "weight": 8, "min": 2, "max": 3},
+        {"entity": "dnd_reborn:demon_bat", "weight": 8, "min": 2, "max": 3},
         {"entity": "dnd_reborn:red_wisp", "weight": 7, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:pit_churl", "weight": 6}
+        {"entity": "dnd_reborn:demon_berserker", "weight": 5},
+        {"entity": "dnd_reborn:cerberus", "weight": 2}
       ],
       "total_mobs": 3,
       "max_alive": 3,
@@ -121,9 +124,10 @@
     // The service tower, four levels, and the capsule at the top
     "gantry": {
       "mobs": [
-        {"entity": "dnd_reborn:rime_harpy", "weight": 10, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:flittermort", "weight": 5, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:cloister_gargoyle", "weight": 4}
+        {"entity": "dnd_reborn:ice_harpy", "weight": 10, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:death_skull", "weight": 5, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:living_statue", "weight": 4},
+        {"entity": "dnd_reborn:frost_archer", "weight": 3}
       ],
       "total_mobs": 4,
       "max_alive": 4,
@@ -136,9 +140,9 @@
     // Three of these, on stilts
     "landing_pad": {
       "mobs": [
-        {"entity": "dnd_reborn:rime_harpy", "weight": 8},
-        {"entity": "dnd_reborn:cloister_gargoyle", "weight": 5},
-        {"entity": "dnd_reborn:rimebound_gravedigger", "weight": 5}
+        {"entity": "dnd_reborn:ice_harpy", "weight": 8},
+        {"entity": "dnd_reborn:frost_archer", "weight": 5},
+        {"entity": "dnd_reborn:frost_skeleton", "weight": 5}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -151,8 +155,8 @@
     "fuel_farm": {
       "mobs": [
         {"entity": "dnd_reborn:blue_wisp", "weight": 10, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:rimebound_gravedigger", "weight": 5},
-        {"entity": "dnd_reborn:barrow_weaver", "weight": 4}
+        {"entity": "dnd_reborn:frost_skeleton", "weight": 5},
+        {"entity": "dnd_reborn:giant_spider", "weight": 4}
       ],
       "total_mobs": 3,
       "max_alive": 3,
@@ -166,8 +170,8 @@
     "centrifuge": {
       "mobs": [
         {"entity": "dnd_reborn:blue_wisp", "weight": 8, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:hollow_vestment", "weight": 5},
-        {"entity": "dnd_reborn:bonehewer", "weight": 5}
+        {"entity": "dnd_reborn:wraith", "weight": 5},
+        {"entity": "dnd_reborn:death_skull", "weight": 5, "min": 1, "max": 2}
       ],
       "total_mobs": 3,
       "max_alive": 3,
@@ -181,7 +185,8 @@
     "server_room": {
       "mobs": [
         {"entity": "dnd_reborn:blue_wisp", "weight": 10, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:flittermort", "weight": 4, "min": 1, "max": 2}
+        {"entity": "dnd_reborn:wraith", "weight": 4},
+        {"entity": "dnd_reborn:giant_spider", "weight": 4}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -194,9 +199,9 @@
     // Upper floor
     "mission_control": {
       "mobs": [
-        {"entity": "dnd_reborn:ossuary_cantor", "weight": 8},
-        {"entity": "dnd_reborn:hollow_vestment", "weight": 6},
-        {"entity": "dnd_reborn:tomb_warden", "weight": 4}
+        {"entity": "dnd_reborn:skeleton_mage", "weight": 8},
+        {"entity": "dnd_reborn:wraith", "weight": 6},
+        {"entity": "dnd_reborn:tomb_warden", "weight": 5}
       ],
       "total_mobs": 3,
       "max_alive": 3,
@@ -209,8 +214,9 @@
     // Bunks and mess
     "crew_quarters": {
       "mobs": [
-        {"entity": "dnd_reborn:pale_almsman", "weight": 10, "min": 2, "max": 3},
-        {"entity": "dnd_reborn:shroudling", "weight": 5}
+        {"entity": "dnd_reborn:zombie", "weight": 10, "min": 2, "max": 3},
+        {"entity": "dnd_reborn:mummy", "weight": 5},
+        {"entity": "dnd_reborn:frost_skeleton", "weight": 3}
       ],
       "total_mobs": 3,
       "max_alive": 3,
@@ -223,8 +229,8 @@
     // Above the crew quarters
     "suit_room": {
       "mobs": [
-        {"entity": "dnd_reborn:hollow_vestment", "weight": 10},
-        {"entity": "dnd_reborn:fallow_knight", "weight": 8}
+        {"entity": "dnd_reborn:living_armor", "weight": 10},
+        {"entity": "dnd_reborn:wraith", "weight": 7}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -237,9 +243,9 @@
     // The house with the dish on it
     "radar_station": {
       "mobs": [
-        {"entity": "dnd_reborn:rime_harpy", "weight": 8, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:blue_wisp", "weight": 5},
-        {"entity": "dnd_reborn:ossuary_cantor", "weight": 3}
+        {"entity": "dnd_reborn:ice_harpy", "weight": 8, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:frost_archer", "weight": 6},
+        {"entity": "dnd_reborn:skeleton_mage", "weight": 3}
       ],
       "total_mobs": 3,
       "max_alive": 3,
@@ -252,14 +258,14 @@
     // Behind the rocket. A hatch in the floor leads underground
     "assembly_hall": {
       "mobs": [
-        {"entity": "dnd_reborn:rimebound_gravedigger", "weight": 6},
-        {"entity": "dnd_reborn:bonehewer", "weight": 6, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:fallow_knight", "weight": 5},
-        {"entity": "dnd_reborn:cairnhulk", "weight": 3}
+        {"entity": "dnd_reborn:frost_skeleton", "weight": 7},
+        {"entity": "dnd_reborn:skeleton_longsword", "weight": 6, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:living_armor", "weight": 4},
+        {"entity": "dnd_reborn:rock_golem", "weight": 3}
       ],
-      "total_mobs": 4,
+      "total_mobs": 5,
       "max_alive": 4,
-      "spawn_interval_seconds": 0,
+      "spawn_interval_seconds": 2,
       "reset_minutes": 20,
       "refill_loot": false,
       "loot_table": "minecraft:chests/village/village_toolsmith"
@@ -268,9 +274,9 @@
     // Underground
     "laboratory": {
       "mobs": [
-        {"entity": "dnd_reborn:pit_churl", "weight": 8, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:red_wisp", "weight": 6},
-        {"entity": "dnd_reborn:barrow_weaver", "weight": 4}
+        {"entity": "dnd_reborn:giant_spider", "weight": 7},
+        {"entity": "dnd_reborn:demon_berserker", "weight": 7},
+        {"entity": "dnd_reborn:red_wisp", "weight": 5}
       ],
       "total_mobs": 3,
       "max_alive": 3,
@@ -284,8 +290,8 @@
     "generator_room": {
       "mobs": [
         {"entity": "dnd_reborn:red_wisp", "weight": 8, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:censer_hound", "weight": 6, "min": 2, "max": 2},
-        {"entity": "dnd_reborn:pyrewing", "weight": 4, "min": 1, "max": 2}
+        {"entity": "dnd_reborn:demon_dog", "weight": 7, "min": 2, "max": 2},
+        {"entity": "dnd_reborn:demon_bat", "weight": 4, "min": 1, "max": 2}
       ],
       "total_mobs": 3,
       "max_alive": 3,
@@ -298,8 +304,9 @@
     // Underground. Two chests
     "command_bunker": {
       "mobs": [
-        {"entity": "dnd_reborn:pit_churl", "weight": 10, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:harrower", "weight": 4}
+        {"entity": "dnd_reborn:demon_berserker", "weight": 10, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:skeleton_mage", "weight": 5},
+        {"entity": "dnd_reborn:demon_centaur", "weight": 3}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -312,8 +319,9 @@
     // Underground
     "decontamination": {
       "mobs": [
-        {"entity": "dnd_reborn:pit_churl", "weight": 8, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:pyrewing", "weight": 6, "min": 1, "max": 2}
+        {"entity": "dnd_reborn:demon_berserker", "weight": 7},
+        {"entity": "dnd_reborn:demon_bat", "weight": 6, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:red_wisp", "weight": 4}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -326,10 +334,10 @@
     // Underground, at the end of the cross tunnel. Two chests
     "specimen_storage": {
       "mobs": [
-        {"entity": "dnd_reborn:censer_hound", "weight": 6, "min": 2, "max": 3},
-        {"entity": "dnd_reborn:pit_churl", "weight": 6},
-        {"entity": "dnd_reborn:harrower", "name": "Specimen 09", "weight": 4, "health": 90},
-        {"entity": "dnd_reborn:barrow_weaver", "weight": 4}
+        {"entity": "dnd_reborn:giant_spider", "weight": 6},
+        {"entity": "dnd_reborn:demon_dog", "weight": 5, "min": 2, "max": 3},
+        {"entity": "dnd_reborn:demon_centaur", "name": "Specimen 09", "weight": 3, "health": 90},
+        {"entity": "dnd_reborn:cerberus", "name": "Specimen 14", "weight": 2}
       ],
       "total_mobs": 3,
       "max_alive": 3,
@@ -375,7 +383,7 @@
         "cape_colors": {"crimson": 10, "ember": 10, "emerald": 10, "midnight": 10, "violet": 10, "ivory": 7, "frost": 7, "shadow": 4, "gold": 3},
         "pool": [
           {
-            "entity": "dnd_reborn:harrower",
+            "entity": "dnd_reborn:demon_centaur",
             "name": "Specimen 01",
             "weight": 10,
             "health": 380,
@@ -392,10 +400,57 @@
               "per_extra_player": 1,
               "max_alive": 10,
               "mobs": [
-                {"entity": "dnd_reborn:pit_churl", "weight": 8},
-                {"entity": "dnd_reborn:pyrewing", "weight": 5},
-                {"entity": "dnd_reborn:red_wisp", "weight": 4},
-                {"entity": "dnd_reborn:censer_hound", "weight": 4, "nbt": "{Dormant:0b}"}
+                {"entity": "dnd_reborn:demon_berserker", "weight": 8},
+                {"entity": "dnd_reborn:demon_bat", "weight": 5},
+                {"entity": "dnd_reborn:red_wisp", "weight": 4}
+              ]
+            }
+          },
+          {
+            "entity": "dnd_reborn:cerberus",
+            "name": "Specimen 03",
+            "weight": 8,
+            "health": 360,
+            "damage": 11,
+            "armor": 8,
+            "nbt": "{Dormant:0b}",
+            "boss_bar": true,
+            "bar_color": "yellow",
+            "target_players": true,
+            "minions": {
+              "at_health": [0.66, 0.33],
+              "every_seconds": 0,
+              "count": 3,
+              "per_extra_player": 1,
+              "max_alive": 10,
+              "mobs": [
+                {"entity": "dnd_reborn:demon_dog", "weight": 10, "nbt": "{Dormant:0b}"},
+                {"entity": "dnd_reborn:red_wisp", "weight": 4}
+              ]
+            }
+          },
+          {
+            "entity": "dnd_reborn:living_armor",
+            "name": "Cosmonaut Zero",
+            "weight": 6,
+            "health": 320,
+            "damage": 12,
+            "armor": 12,
+            "speed": 0.17,
+            "nbt": "{Dormant:0b}",
+            "boss_bar": true,
+            "bar_color": "blue",
+            "target_players": true,
+            "minions": {
+              "at_health": [0.66, 0.33],
+              "every_seconds": 0,
+              "count": 4,
+              "per_extra_player": 1,
+              "max_alive": 10,
+              "mobs": [
+                {"entity": "dnd_reborn:blue_wisp", "weight": 7},
+                {"entity": "dnd_reborn:wraith", "weight": 6},
+                {"entity": "dnd_reborn:death_skull", "weight": 5}
               ]
             }
           }

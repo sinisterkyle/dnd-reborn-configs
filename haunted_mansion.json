@@ -1,8 +1,8 @@
 // Sinister Dungeons - Haunted Castle
 //
 // DnD Reborn edition. Needs the mods DnD Reborn and GeckoLib.
-// The castle belongs to the dead: knights, gravediggers, stone gargoyles on the roof.
-// The first cellar is where the pit breaks through. The lower floor and everything with lava is demons only.
+// The dead hold the castle: archers and swordsmen on the walls, wraiths and empty armor inside, statues on the roof.
+// The pit breaks through in the first cellar. The lower floor and everything with lava is demons only.
 //
 // Edit this file, then run  /sinisterdungeons reload  in game. Rooms that already generated pick up the change.
 // Add your own mobs by id, for example  "entity": "mymod:my_mob"  (mobs from any installed mod work).
@@ -27,7 +27,7 @@
 //
 // MOB (only "entity" is required)
 //   entity, weight, min, max (group size), name, health, damage, speed, armor, knockback_resistance, follow_range
-//   scale                   1.0 = normal size, 3.0 = three times as big. Works on any mob
+//   scale                   1.0 = normal size, 3.0 = three times as big. Leave it out for DnD Reborn monsters
 //   equipment               { "mainhand": "minecraft:iron_sword", "head": "..." }  slots: mainhand offhand head chest legs feet
 //   effects                 [ { "effect": "minecraft:speed", "level": 1 } ]
 //   nbt                     extra entity data, same text as /summon, for example "{IsBaby:1b}"
@@ -77,9 +77,10 @@
     // Inside the gatehouse
     "courtyard": {
       "mobs": [
-        {"entity": "dnd_reborn:pale_almsman", "weight": 10, "min": 2, "max": 3},
-        {"entity": "dnd_reborn:shroudling", "weight": 6},
-        {"entity": "dnd_reborn:fallow_knight", "weight": 3}
+        {"entity": "dnd_reborn:zombie", "weight": 10, "min": 2, "max": 3},
+        {"entity": "dnd_reborn:mummy", "weight": 6},
+        {"entity": "dnd_reborn:skeleton_longsword", "weight": 5},
+        {"entity": "dnd_reborn:living_armor", "weight": 3}
       ],
       "total_mobs": 3,
       "max_alive": 3,
@@ -92,11 +93,12 @@
     // The walk along the front wall
     "curtain_wall": {
       "mobs": [
-        {"entity": "dnd_reborn:bonehewer", "weight": 10, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:cloister_gargoyle", "weight": 5}
+        {"entity": "dnd_reborn:frost_archer", "weight": 9, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:skeleton_longsword", "weight": 7},
+        {"entity": "dnd_reborn:living_statue", "weight": 4}
       ],
-      "total_mobs": 2,
-      "max_alive": 2,
+      "total_mobs": 3,
+      "max_alive": 3,
       "spawn_interval_seconds": 0,
       "reset_minutes": 20,
       "refill_loot": false,
@@ -106,9 +108,9 @@
     // On the main roof, up the front towers
     "battlements": {
       "mobs": [
-        {"entity": "dnd_reborn:cloister_gargoyle", "weight": 8},
-        {"entity": "dnd_reborn:moor_harpy", "weight": 8, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:bonehewer", "weight": 5}
+        {"entity": "dnd_reborn:harpy", "weight": 8, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:living_statue", "weight": 7},
+        {"entity": "dnd_reborn:frost_archer", "weight": 6}
       ],
       "total_mobs": 3,
       "max_alive": 3,
@@ -121,9 +123,9 @@
     // The great tower. Two chests
     "lords_chamber": {
       "mobs": [
-        {"entity": "dnd_reborn:fallow_knight", "weight": 10},
-        {"entity": "dnd_reborn:hollow_vestment", "weight": 5},
-        {"entity": "dnd_reborn:ossuary_cantor", "weight": 4}
+        {"entity": "dnd_reborn:living_armor", "name": "Sworn Shield", "weight": 7, "health": 150},
+        {"entity": "dnd_reborn:wraith", "weight": 6},
+        {"entity": "dnd_reborn:skeleton_mage", "weight": 5}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -136,9 +138,9 @@
     // Inner yard with the graves
     "graveyard": {
       "mobs": [
-        {"entity": "dnd_reborn:shroudling", "weight": 10, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:rimebound_gravedigger", "weight": 6},
-        {"entity": "dnd_reborn:pale_almsman", "weight": 6, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:mummy", "weight": 10, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:zombie", "weight": 6, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:frost_skeleton", "weight": 5},
         {"entity": "dnd_reborn:blue_wisp", "weight": 4}
       ],
       "total_mobs": 3,
@@ -152,14 +154,14 @@
     // Main hall with the split staircase
     "grand_hall": {
       "mobs": [
-        {"entity": "dnd_reborn:hollow_vestment", "weight": 8, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:fallow_knight", "weight": 6},
-        {"entity": "dnd_reborn:pale_almsman", "weight": 6, "min": 2, "max": 3},
-        {"entity": "dnd_reborn:tomb_warden", "weight": 5}
+        {"entity": "dnd_reborn:wraith", "weight": 8, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:zombie", "weight": 7, "min": 2, "max": 3},
+        {"entity": "dnd_reborn:tomb_warden", "weight": 5},
+        {"entity": "dnd_reborn:living_armor", "weight": 4}
       ],
-      "total_mobs": 4,
+      "total_mobs": 5,
       "max_alive": 4,
-      "spawn_interval_seconds": 0,
+      "spawn_interval_seconds": 2,
       "reset_minutes": 20,
       "refill_loot": false,
       "loot_table": "minecraft:chests/woodland_mansion"
@@ -168,9 +170,10 @@
     // Bedrooms, up the grand stairs
     "upper_floor": {
       "mobs": [
-        {"entity": "dnd_reborn:hollow_vestment", "weight": 10},
-        {"entity": "dnd_reborn:shroudling", "weight": 5},
-        {"entity": "dnd_reborn:blue_wisp", "weight": 4}
+        {"entity": "dnd_reborn:wraith", "weight": 10},
+        {"entity": "dnd_reborn:mummy", "weight": 4},
+        {"entity": "dnd_reborn:blue_wisp", "weight": 4},
+        {"entity": "dnd_reborn:death_skull", "weight": 3}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -183,8 +186,9 @@
     // Lookout at the top of the round tower
     "turret": {
       "mobs": [
-        {"entity": "dnd_reborn:flittermort", "weight": 10, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:moor_harpy", "weight": 5}
+        {"entity": "dnd_reborn:death_skull", "weight": 10, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:frost_archer", "weight": 5},
+        {"entity": "dnd_reborn:harpy", "weight": 4}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -197,8 +201,9 @@
     // West wing
     "dining_room": {
       "mobs": [
-        {"entity": "dnd_reborn:pale_almsman", "weight": 10, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:hollow_vestment", "weight": 4}
+        {"entity": "dnd_reborn:zombie", "weight": 10, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:wraith", "weight": 4},
+        {"entity": "dnd_reborn:skeleton_longsword", "weight": 4}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -211,9 +216,9 @@
     // East wing
     "parlor": {
       "mobs": [
-        {"entity": "dnd_reborn:pale_almsman", "weight": 8, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:ossuary_cantor", "weight": 6},
-        {"entity": "dnd_reborn:flittermort", "weight": 5, "min": 1, "max": 2}
+        {"entity": "dnd_reborn:skeleton_mage", "weight": 7},
+        {"entity": "dnd_reborn:zombie", "weight": 7, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:death_skull", "weight": 5, "min": 1, "max": 2}
       ],
       "total_mobs": 3,
       "max_alive": 3,
@@ -226,8 +231,9 @@
     // Altar hall, in front of the stairs down
     "altar": {
       "mobs": [
-        {"entity": "dnd_reborn:ossuary_cantor", "weight": 10},
-        {"entity": "dnd_reborn:tomb_warden", "weight": 6}
+        {"entity": "dnd_reborn:skeleton_mage", "weight": 10},
+        {"entity": "dnd_reborn:tomb_warden", "weight": 7},
+        {"entity": "dnd_reborn:wraith", "weight": 3}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -240,12 +246,12 @@
     // Underground
     "crypt": {
       "mobs": [
-        {"entity": "dnd_reborn:pit_churl", "weight": 10, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:censer_hound", "weight": 5, "min": 2, "max": 3},
-        {"entity": "dnd_reborn:shroudling", "weight": 4}
+        {"entity": "dnd_reborn:mummy", "weight": 10, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:skeleton_longsword", "weight": 6},
+        {"entity": "dnd_reborn:demon_berserker", "weight": 4}
       ],
-      "total_mobs": 2,
-      "max_alive": 2,
+      "total_mobs": 3,
+      "max_alive": 3,
       "spawn_interval_seconds": 0,
       "reset_minutes": 20,
       "refill_loot": false,
@@ -254,9 +260,9 @@
 
     "prison": {
       "mobs": [
-        {"entity": "dnd_reborn:pit_churl", "weight": 10, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:red_wisp", "weight": 4},
-        {"entity": "dnd_reborn:pale_almsman", "weight": 4, "min": 1, "max": 2}
+        {"entity": "dnd_reborn:demon_berserker", "weight": 8},
+        {"entity": "dnd_reborn:zombie", "weight": 8, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:red_wisp", "weight": 3}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -268,8 +274,8 @@
 
     "wolf_den": {
       "mobs": [
-        {"entity": "dnd_reborn:censer_hound", "weight": 10, "min": 2, "max": 3},
-        {"entity": "dnd_reborn:pit_churl", "weight": 3}
+        {"entity": "dnd_reborn:demon_dog", "weight": 12, "min": 2, "max": 3},
+        {"entity": "dnd_reborn:cerberus", "weight": 2}
       ],
       "total_mobs": 3,
       "max_alive": 3,
@@ -282,11 +288,11 @@
     "ritual_chamber": {
       "mobs": [
         {"entity": "dnd_reborn:red_wisp", "weight": 8, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:pit_churl", "weight": 8},
-        {"entity": "dnd_reborn:pyrewing", "weight": 5, "min": 1, "max": 2}
+        {"entity": "dnd_reborn:skeleton_mage", "weight": 6},
+        {"entity": "dnd_reborn:demon_berserker", "weight": 5}
       ],
-      "total_mobs": 2,
-      "max_alive": 2,
+      "total_mobs": 3,
+      "max_alive": 3,
       "spawn_interval_seconds": 0,
       "reset_minutes": 20,
       "refill_loot": false,
@@ -295,9 +301,9 @@
 
     "chapel": {
       "mobs": [
-        {"entity": "dnd_reborn:pit_churl", "weight": 9},
-        {"entity": "dnd_reborn:red_wisp", "weight": 4},
-        {"entity": "dnd_reborn:ossuary_cantor", "weight": 5}
+        {"entity": "dnd_reborn:wraith", "weight": 8},
+        {"entity": "dnd_reborn:skeleton_mage", "weight": 5},
+        {"entity": "dnd_reborn:demon_berserker", "weight": 5}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -309,9 +315,9 @@
 
     "armory": {
       "mobs": [
-        {"entity": "dnd_reborn:pit_churl", "name": "Churl-at-Arms", "weight": 10, "health": 48, "armor": 10},
-        {"entity": "dnd_reborn:pit_churl", "weight": 4, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:fallow_knight", "weight": 4}
+        {"entity": "dnd_reborn:demon_berserker", "name": "Berserker-at-Arms", "weight": 7, "health": 48, "armor": 10},
+        {"entity": "dnd_reborn:living_armor", "weight": 6},
+        {"entity": "dnd_reborn:tomb_warden", "weight": 5}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -323,9 +329,9 @@
 
     "flooded_hall": {
       "mobs": [
-        {"entity": "dnd_reborn:pit_churl", "weight": 8},
-        {"entity": "dnd_reborn:pyrewing", "weight": 5, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:brinewretch", "weight": 5}
+        {"entity": "dnd_reborn:sea_walker", "weight": 10, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:blue_wisp", "weight": 5},
+        {"entity": "dnd_reborn:demon_berserker", "weight": 3}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -337,9 +343,9 @@
 
     "bone_pit": {
       "mobs": [
-        {"entity": "dnd_reborn:pit_churl", "weight": 10, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:censer_hound", "weight": 8, "min": 2, "max": 3},
-        {"entity": "dnd_reborn:harrower", "weight": 2}
+        {"entity": "dnd_reborn:skeleton_longsword", "weight": 10, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:demon_dog", "weight": 7, "min": 2, "max": 3},
+        {"entity": "dnd_reborn:demon_centaur", "weight": 2}
       ],
       "total_mobs": 3,
       "max_alive": 3,
@@ -351,9 +357,9 @@
 
     "torture_chamber": {
       "mobs": [
-        {"entity": "dnd_reborn:pit_churl", "weight": 10, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:red_wisp", "weight": 4},
-        {"entity": "dnd_reborn:harrower", "weight": 3}
+        {"entity": "dnd_reborn:demon_berserker", "weight": 10, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:zombie", "weight": 5, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:demon_centaur", "weight": 2}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -365,9 +371,9 @@
 
     "wine_cellar": {
       "mobs": [
-        {"entity": "dnd_reborn:pit_churl", "weight": 8, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:censer_hound", "weight": 5, "min": 2, "max": 3},
-        {"entity": "dnd_reborn:flittermort", "weight": 5, "min": 1, "max": 2}
+        {"entity": "dnd_reborn:demon_bat", "weight": 8, "min": 2, "max": 3},
+        {"entity": "dnd_reborn:giant_spider", "weight": 6},
+        {"entity": "dnd_reborn:demon_berserker", "weight": 5}
       ],
       "total_mobs": 3,
       "max_alive": 3,
@@ -379,9 +385,8 @@
 
     "spider_nest": {
       "mobs": [
-        {"entity": "dnd_reborn:pyrewing", "weight": 8, "min": 2, "max": 3},
-        {"entity": "dnd_reborn:pit_churl", "weight": 5},
-        {"entity": "dnd_reborn:barrow_weaver", "weight": 5}
+        {"entity": "dnd_reborn:giant_spider", "weight": 12, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:demon_bat", "weight": 4, "min": 1, "max": 2}
       ],
       "total_mobs": 3,
       "max_alive": 3,
@@ -393,9 +398,9 @@
 
     "hall_of_statues": {
       "mobs": [
-        {"entity": "dnd_reborn:pit_churl", "weight": 9, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:living_statue", "weight": 12, "min": 1, "max": 2},
         {"entity": "dnd_reborn:red_wisp", "weight": 4},
-        {"entity": "dnd_reborn:cloister_gargoyle", "weight": 5}
+        {"entity": "dnd_reborn:tomb_warden", "weight": 4}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -407,9 +412,10 @@
 
     "collapsed_crypt": {
       "mobs": [
-        {"entity": "dnd_reborn:pit_churl", "weight": 9, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:censer_hound", "weight": 4, "min": 2, "max": 3},
-        {"entity": "dnd_reborn:rimebound_gravedigger", "weight": 4}
+        {"entity": "dnd_reborn:mummy", "weight": 8, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:demon_berserker", "weight": 6},
+        {"entity": "dnd_reborn:demon_bat", "weight": 5, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:rock_golem", "weight": 2}
       ],
       "total_mobs": 3,
       "max_alive": 3,
@@ -422,9 +428,9 @@
     // Two levels, climb the ladder
     "guard_loft": {
       "mobs": [
-        {"entity": "dnd_reborn:pit_churl", "weight": 10, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:pyrewing", "weight": 5, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:bonehewer", "weight": 4}
+        {"entity": "dnd_reborn:frost_archer", "weight": 8},
+        {"entity": "dnd_reborn:skeleton_longsword", "weight": 6},
+        {"entity": "dnd_reborn:demon_berserker", "weight": 5}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -436,9 +442,9 @@
 
     "barracks": {
       "mobs": [
-        {"entity": "dnd_reborn:pit_churl", "weight": 10, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:censer_hound", "weight": 4, "min": 2, "max": 3},
-        {"entity": "dnd_reborn:tomb_warden", "weight": 3}
+        {"entity": "dnd_reborn:skeleton_longsword", "weight": 8, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:demon_berserker", "weight": 7, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:tomb_warden", "weight": 5}
       ],
       "total_mobs": 3,
       "max_alive": 3,
@@ -450,9 +456,9 @@
 
     "castle_kitchen": {
       "mobs": [
-        {"entity": "dnd_reborn:pit_churl", "weight": 9, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:censer_hound", "weight": 4, "min": 2, "max": 2},
-        {"entity": "dnd_reborn:pale_almsman", "weight": 4, "min": 1, "max": 2}
+        {"entity": "dnd_reborn:zombie", "weight": 8, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:demon_dog", "weight": 6, "min": 2, "max": 2},
+        {"entity": "dnd_reborn:demon_berserker", "weight": 4}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -464,9 +470,9 @@
 
     "alchemy_lab": {
       "mobs": [
-        {"entity": "dnd_reborn:red_wisp", "weight": 8, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:pit_churl", "weight": 5},
-        {"entity": "dnd_reborn:blue_wisp", "weight": 4}
+        {"entity": "dnd_reborn:red_wisp", "weight": 6},
+        {"entity": "dnd_reborn:blue_wisp", "weight": 6},
+        {"entity": "dnd_reborn:skeleton_mage", "weight": 6}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -478,9 +484,10 @@
 
     "labyrinth": {
       "mobs": [
-        {"entity": "dnd_reborn:pit_churl", "weight": 9, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:censer_hound", "weight": 6, "min": 2, "max": 3},
-        {"entity": "dnd_reborn:shroudling", "weight": 4}
+        {"entity": "dnd_reborn:wraith", "weight": 7},
+        {"entity": "dnd_reborn:demon_berserker", "weight": 7},
+        {"entity": "dnd_reborn:giant_spider", "weight": 5},
+        {"entity": "dnd_reborn:demon_dog", "weight": 4, "min": 2, "max": 2}
       ],
       "total_mobs": 3,
       "max_alive": 3,
@@ -492,9 +499,9 @@
 
     "well_room": {
       "mobs": [
-        {"entity": "dnd_reborn:pit_churl", "weight": 8, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:red_wisp", "weight": 3},
-        {"entity": "dnd_reborn:brinewretch", "weight": 4}
+        {"entity": "dnd_reborn:sea_walker", "weight": 10},
+        {"entity": "dnd_reborn:giant_spider", "weight": 4},
+        {"entity": "dnd_reborn:blue_wisp", "weight": 4}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -506,9 +513,9 @@
 
     "pillar_hall": {
       "mobs": [
-        {"entity": "dnd_reborn:pit_churl", "weight": 9, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:red_wisp", "weight": 4},
-        {"entity": "dnd_reborn:fallow_knight", "weight": 3}
+        {"entity": "dnd_reborn:living_armor", "weight": 8},
+        {"entity": "dnd_reborn:demon_berserker", "weight": 7},
+        {"entity": "dnd_reborn:wraith", "weight": 4}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -521,12 +528,12 @@
     // Lower floor
     "throne_room": {
       "mobs": [
-        {"entity": "dnd_reborn:harrower", "weight": 8},
-        {"entity": "dnd_reborn:pit_churl", "weight": 6, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:censer_hound", "weight": 4, "min": 2, "max": 2}
+        {"entity": "dnd_reborn:demon_centaur", "weight": 8},
+        {"entity": "dnd_reborn:demon_berserker", "weight": 7, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:demon_dog", "weight": 5, "min": 2, "max": 2}
       ],
-      "total_mobs": 2,
-      "max_alive": 2,
+      "total_mobs": 3,
+      "max_alive": 3,
       "spawn_interval_seconds": 0,
       "reset_minutes": 20,
       "refill_loot": false,
@@ -536,12 +543,12 @@
     // Lower floor
     "ember_forge": {
       "mobs": [
+        {"entity": "dnd_reborn:demon_berserker", "weight": 8},
         {"entity": "dnd_reborn:red_wisp", "weight": 8, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:pit_churl", "weight": 8, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:censer_hound", "weight": 5, "min": 2, "max": 2}
+        {"entity": "dnd_reborn:demon_bat", "weight": 4, "min": 1, "max": 2}
       ],
-      "total_mobs": 2,
-      "max_alive": 2,
+      "total_mobs": 3,
+      "max_alive": 3,
       "spawn_interval_seconds": 0,
       "reset_minutes": 20,
       "refill_loot": false,
@@ -551,12 +558,12 @@
     // Lower floor
     "magma_crossing": {
       "mobs": [
-        {"entity": "dnd_reborn:pyrewing", "weight": 8, "min": 2, "max": 2},
+        {"entity": "dnd_reborn:demon_bat", "weight": 8, "min": 2, "max": 2},
         {"entity": "dnd_reborn:red_wisp", "weight": 8, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:pit_churl", "weight": 4}
+        {"entity": "dnd_reborn:demon_dog", "weight": 4, "min": 2, "max": 2}
       ],
-      "total_mobs": 2,
-      "max_alive": 2,
+      "total_mobs": 3,
+      "max_alive": 3,
       "spawn_interval_seconds": 0,
       "reset_minutes": 20,
       "refill_loot": false,
@@ -566,9 +573,9 @@
     // Lower floor
     "demon_shrine": {
       "mobs": [
-        {"entity": "dnd_reborn:pit_churl", "weight": 8, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:harrower", "weight": 5},
-        {"entity": "dnd_reborn:red_wisp", "weight": 5}
+        {"entity": "dnd_reborn:demon_berserker", "weight": 8, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:demon_centaur", "weight": 5},
+        {"entity": "dnd_reborn:cerberus", "weight": 2}
       ],
       "total_mobs": 2,
       "max_alive": 2,
@@ -581,14 +588,14 @@
     // Giant hall: rows of graves, a dead tree and a tomb
     "sunken_graveyard": {
       "mobs": [
-        {"entity": "dnd_reborn:pit_churl", "weight": 10, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:censer_hound", "weight": 6, "min": 2, "max": 3},
-        {"entity": "dnd_reborn:harrower", "weight": 2},
-        {"entity": "dnd_reborn:shroudling", "weight": 4, "min": 1, "max": 2}
+        {"entity": "dnd_reborn:mummy", "weight": 9, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:demon_dog", "weight": 6, "min": 2, "max": 3},
+        {"entity": "dnd_reborn:frost_skeleton", "weight": 5},
+        {"entity": "dnd_reborn:cerberus", "weight": 2}
       ],
-      "total_mobs": 4,
+      "total_mobs": 6,
       "max_alive": 4,
-      "spawn_interval_seconds": 0,
+      "spawn_interval_seconds": 2,
       "reset_minutes": 20,
       "refill_loot": false,
       "loot_table": "minecraft:chests/woodland_mansion"
@@ -597,13 +604,14 @@
     // Giant hall: shooting platforms, towers and bridges
     "archery_gallery": {
       "mobs": [
-        {"entity": "dnd_reborn:pyrewing", "weight": 8, "min": 2, "max": 3},
-        {"entity": "dnd_reborn:red_wisp", "weight": 8, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:pit_churl", "weight": 6}
+        {"entity": "dnd_reborn:frost_archer", "weight": 10, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:skeleton_longsword", "weight": 6},
+        {"entity": "dnd_reborn:demon_bat", "weight": 5, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:red_wisp", "weight": 4}
       ],
-      "total_mobs": 4,
+      "total_mobs": 6,
       "max_alive": 4,
-      "spawn_interval_seconds": 0,
+      "spawn_interval_seconds": 2,
       "reset_minutes": 20,
       "refill_loot": false,
       "loot_table": "minecraft:chests/pillager_outpost"
@@ -612,14 +620,15 @@
     // Giant hall: bridges over fire
     "lava_chasm": {
       "mobs": [
-        {"entity": "dnd_reborn:pyrewing", "weight": 8, "min": 2, "max": 3},
+        {"entity": "dnd_reborn:demon_bat", "weight": 8, "min": 2, "max": 3},
         {"entity": "dnd_reborn:red_wisp", "weight": 7, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:pit_churl", "weight": 5, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:harrower", "weight": 4}
+        {"entity": "dnd_reborn:demon_berserker", "weight": 6},
+        {"entity": "dnd_reborn:demon_centaur", "weight": 3},
+        {"entity": "dnd_reborn:cerberus", "weight": 2}
       ],
-      "total_mobs": 4,
+      "total_mobs": 6,
       "max_alive": 4,
-      "spawn_interval_seconds": 0,
+      "spawn_interval_seconds": 2,
       "reset_minutes": 20,
       "refill_loot": false,
       "loot_table": "minecraft:chests/bastion_other"
@@ -639,14 +648,15 @@
     // The big room, takes the space of four
     "great_hall": {
       "mobs": [
-        {"entity": "dnd_reborn:pit_churl", "weight": 10, "min": 1, "max": 2},
-        {"entity": "dnd_reborn:censer_hound", "weight": 5, "min": 2, "max": 3},
-        {"entity": "dnd_reborn:harrower", "weight": 3},
-        {"entity": "dnd_reborn:cairnhulk", "weight": 2}
+        {"entity": "dnd_reborn:demon_berserker", "weight": 9, "min": 1, "max": 2},
+        {"entity": "dnd_reborn:demon_dog", "weight": 6, "min": 2, "max": 3},
+        {"entity": "dnd_reborn:living_armor", "weight": 4},
+        {"entity": "dnd_reborn:demon_centaur", "weight": 3},
+        {"entity": "dnd_reborn:rock_golem", "weight": 2}
       ],
-      "total_mobs": 4,
+      "total_mobs": 6,
       "max_alive": 4,
-      "spawn_interval_seconds": 0,
+      "spawn_interval_seconds": 2,
       "reset_minutes": 20,
       "refill_loot": false,
       "loot_table": "minecraft:chests/stronghold_crossing"
@@ -688,7 +698,7 @@
         "cape_colors": {"crimson": 10, "ember": 10, "emerald": 10, "midnight": 10, "violet": 10, "ivory": 7, "frost": 7, "shadow": 4, "gold": 3},
         "pool": [
           {
-            "entity": "dnd_reborn:harrower",
+            "entity": "dnd_reborn:demon_centaur",
             "name": "Lord of the Cinder Court",
             "weight": 10,
             "health": 400,
@@ -704,17 +714,16 @@
               "per_extra_player": 1,
               "max_alive": 10,
               "mobs": [
-                {"entity": "dnd_reborn:pit_churl", "weight": 8},
-                {"entity": "dnd_reborn:censer_hound", "weight": 4, "nbt": "{Dormant:0b}"},
-                {"entity": "dnd_reborn:pyrewing", "weight": 4},
+                {"entity": "dnd_reborn:demon_berserker", "weight": 8},
+                {"entity": "dnd_reborn:demon_bat", "weight": 5},
                 {"entity": "dnd_reborn:red_wisp", "weight": 3}
               ]
             }
           },
           {
-            "entity": "dnd_reborn:pit_churl",
+            "entity": "dnd_reborn:demon_berserker",
             "name": "The Horned Regent",
-            "weight": 6,
+            "weight": 8,
             "health": 320,
             "damage": 11,
             "armor": 10,
@@ -728,10 +737,32 @@
               "per_extra_player": 1,
               "max_alive": 10,
               "mobs": [
-                {"entity": "dnd_reborn:pit_churl", "weight": 8},
-                {"entity": "dnd_reborn:censer_hound", "weight": 4, "nbt": "{Dormant:0b}"},
-                {"entity": "dnd_reborn:pyrewing", "weight": 4},
-                {"entity": "dnd_reborn:red_wisp", "weight": 3}
+                {"entity": "dnd_reborn:demon_berserker", "weight": 8},
+                {"entity": "dnd_reborn:demon_dog", "weight": 6, "nbt": "{Dormant:0b}"},
+                {"entity": "dnd_reborn:demon_bat", "weight": 3}
+              ]
+            }
+          },
+          {
+            "entity": "dnd_reborn:cerberus",
+            "name": "Keeper of the Gate",
+            "weight": 8,
+            "health": 360,
+            "damage": 11,
+            "armor": 8,
+            "nbt": "{Dormant:0b}",
+            "boss_bar": true,
+            "bar_color": "yellow",
+            "target_players": true,
+            "minions": {
+              "at_health": [0.66, 0.33],
+              "every_seconds": 0,
+              "count": 3,
+              "per_extra_player": 1,
+              "max_alive": 10,
+              "mobs": [
+                {"entity": "dnd_reborn:demon_dog", "weight": 10, "nbt": "{Dormant:0b}"},
+                {"entity": "dnd_reborn:red_wisp", "weight": 4}
               ]
             }
           }
